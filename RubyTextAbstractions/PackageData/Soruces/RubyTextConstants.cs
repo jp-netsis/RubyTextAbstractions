@@ -56,7 +56,7 @@ namespace jp.netsis.RubyText
                     {
                         string unmatchPart = str.Substring(lastMatchIndex, match.Index - lastMatchIndex);
                         float unmatchTextW = targetRubyText.GetPreferredValues(unmatchPart).x;
-                        currentTextW += unmatchTextW;
+                        currentTextW += dir * unmatchTextW;
                         stringBuilder.Append(unmatchPart);
                     }
 
@@ -127,10 +127,10 @@ namespace jp.netsis.RubyText
                     stringBuilder.Value.Clear();
                     float rubyCurrentTextOffsetW = currentTextW + (baseTextDirW + rubyTextOffset) - rubyCurrentTextW;
 
-                    if (rubyCurrentTextOffsetW < 0f)
+                    if (dir * rubyCurrentTextOffsetW < 0f)
                     {
                         stringBuilder.Value.Append($"<space={-rubyCurrentTextOffsetW}>");
-                        rubyCurrentTextW = rubyCurrentTextW + rubyTextDirW + targetRubyText.rubyMargin;
+                        rubyCurrentTextW = rubyCurrentTextW + rubyTextDirW + dir * targetRubyText.rubyMargin;
                         currentTextW += -rubyCurrentTextOffsetW;
                     }
                     else
